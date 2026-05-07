@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amine Fariss — Portfolio BTS SIO SISR</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Syne:wght@400;600;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050810;
+      --surface: #0c1120;
+      --surface2: #111827;
+      --border: #1e2d45;
+      --accent: #00d4ff;
+      --accent2: #7b5ea7;
+      --green: #00ff99;
+      --text: #c8d6e8;
+      --muted: #4a6080;
+      --white: #f0f6ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── GRID BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 255, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, .04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(5, 8, 16, .85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: .9rem;
+      letter-spacing: .1em;
+    }
+
+    .nav-logo span {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .08em;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--green);
+      background: rgba(0, 255, 153, .07);
+      border: 1px solid rgba(0, 255, 153, .2);
+      padding: .4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: .4;
+        transform: scale(.8);
+      }
+    }
+
+    h1.name {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: -.02em;
+      animation: fadeUp .8s .1s ease both;
+    }
+
+    h1.name .accent {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(.85rem, 2vw, 1.1rem);
+      color: var(--muted);
+      margin-top: 1.2rem;
+      animation: fadeUp .8s .2s ease both;
+    }
+
+    .hero-desc {
+      max-width: 580px;
+      margin-top: 2rem;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text);
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      animation: fadeUp .8s .4s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 1.8rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem;
+      text-decoration: none;
+      letter-spacing: .06em;
+      transition: all .3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, .3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 212, 255, .1);
+      transform: translateY(-2px);
+    }
+
+    /* Orb déco */
+    .hero-orb {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 255, .15) 0%, rgba(123, 94, 167, .1) 50%, transparent 70%);
+      filter: blur(40px);
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(-50%) translateX(0);
+      }
+
+      50% {
+        transform: translateY(-52%) translateX(10px);
+      }
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 6rem 4rem;
+      position: relative;
+      z-index: 1;
+      scroll-margin-top: 80px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: .8rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -.02em;
+      margin-bottom: 3rem;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin-bottom: 3rem;
+      margin-top: -.5rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .about-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .info-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color .3s, transform .3s;
+    }
+
+    .info-card:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .info-icon {
+      font-size: 1.4rem;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 212, 255, .08);
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .info-value {
+      font-size: .95rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ─── COMPÉTENCES ─── */
+    #competences {}
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+
+    .skill-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .skill-card:hover {
+      border-color: rgba(0, 212, 255, .3);
+      transform: translateY(-4px);
+    }
+
+    .skill-card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .8rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      padding: .25rem .7rem;
+      border-radius: 4px;
+      background: rgba(0, 212, 255, .08);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 255, .15);
+    }
+
+    /* ─── STAGES ─── */
+    #stages {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.45rem;
+      top: .4rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--accent);
+      letter-spacing: .1em;
+      margin-bottom: .4rem;
+    }
+
+    .timeline-company {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .2rem;
+    }
+
+    .timeline-role {
+      font-size: .9rem;
+      color: var(--muted);
+      margin-bottom: .8rem;
+    }
+
+    .timeline-desc {
+      font-size: .92rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .timeline-tasks {
+      list-style: none;
+      margin-top: .8rem;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .timeline-tasks li {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--text);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .timeline-tasks li::before {
+      content: '▶';
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-size: .6rem;
+      top: .15rem;
+    }
+
+    /* ─── PROJETS ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: all .3s;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-card:hover {
+      border-color: rgba(0, 212, 255, .4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .3);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .project-icon {
+      font-size: 1.6rem;
+    }
+
+    .project-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      padding: .2rem .7rem;
+      border-radius: 4px;
+      background: rgba(0, 255, 153, .08);
+      color: var(--green);
+      border: 1px solid rgba(0, 255, 153, .2);
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .project-desc {
+      font-size: .88rem;
+      line-height: 1.65;
+      color: var(--text);
+      flex: 1;
+    }
+
+    /* ─── TABLEAU SYNTHÈSE ─── */
+    #tableau {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .85rem;
+    }
+
+    thead tr {
+      background: rgba(0, 212, 255, .08);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    th {
+      padding: .9rem 1.2rem;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: .85rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, .02);
+    }
+
+    .competence-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .dot-row {
+      display: flex;
+      gap: .4rem;
+      align-items: center;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+    }
+
+    .dot.filled {
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {}
+
+    .contact-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .9rem 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      transition: all .3s;
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .contact-card .icon {
+      font-size: 1.1rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    footer .accent {
+      color: var(--accent);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+      }
+
+      .nav-links a {
+        font-size: .7rem;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      #hero {
+        padding: 7rem 1.5rem 3rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero-orb {
+        display: none;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: .5rem;
+        text-align: center;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">AF<span>.</span>portfolio</div>
+    <div class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#alternance">Alternance</a>
+      <a href="#documentation">Doc. Technique</a>
+      <a href="#projets">Projets</a>
+      <a href="#tableau">Tableau</a>
+      <a href="#veille">Veille</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Étudiant BTS SIO — Option SISR</div>
+      <h1 class="name">Amine<br><span class="accent">Fariss</span></h1>
+      <p class="hero-subtitle">// Administrateur Systèmes & Réseaux en devenir</p>
+      <p class="hero-desc">
+        Passionné par les réseaux, la sécurité informatique et l'administration des systèmes.
+        Je construis des infrastructures fiables et sécurisées, prêt à relever les défis du terrain.
+      </p>
+      <div class="hero-cta">
+        <a href="#stages" class="btn btn-primary">Voir mon parcours</a>
+        <a href="#contact" class="btn btn-outline">Me contacter</a>
+      </div>
+    </div>
+    <div class="hero-orb"></div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="about">
+    <div class="section-label">// 01 — Présentation</div>
+    <h2 class="section-title">À propos de moi</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>
+          Je m'appelle <strong style="color:var(--white)">Amine Fariss</strong>, étudiant en BTS SIO (Services
+          Informatiques aux Organisations)
+          option <strong style="color:var(--accent)">SISR</strong> (Solutions d'Infrastructure, Systèmes et Réseaux).
+        </p>
+        <p>
+          Depuis le début de mon BTS, je suis <strong style="color:var(--green)">Assistant Administrateur
+            Réseau</strong> au sein de
+          l'<strong style="color:var(--white)">association Silence des Justes</strong>, où j'assure la gestion et la
+          maintenance
+          de l'infrastructure informatique de l'organisation.
+        </p>
+        <p>
+          Curieux et rigoureux, je suis particulièrement attiré par l'administration des systèmes Linux/Windows,
+          la mise en place de réseaux sécurisés et les technologies de virtualisation.
+        </p>
+        <p>
+          Ce portfolio présente mes compétences, mes missions et les projets réalisés au cours de ma formation,
+          dans l'objectif de valider mon BTS SIO SISR.
+        </p>
+      </div>
+      <div class="about-info fade-in">
+        <div class="info-card">
+          <div class="info-icon">🎓</div>
+          <div>
+            <div class="info-label">Formation</div>
+            <div class="info-value">BTS SIO — Option SISR</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Localisation</div>
+            <div class="info-value">France</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">💻</div>
+          <div>
+            <div class="info-label">Spécialité</div>
+            <div class="info-value">Systèmes, Réseaux & Sécurité</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🏢</div>
+          <div>
+            <div class="info-label">Poste actuel</div>
+            <div class="info-value">Ass. Admin. Réseau — Silence des Justes</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🚀</div>
+          <div>
+            <div class="info-label">Statut</div>
+            <div class="info-value">Étudiant BTS SIO SISR — En activité</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section id="parcours">
+    <div class="section-label">// 02 — Parcours</div>
+    <h2 class="section-title">Mon Parcours</h2>
+    <div class="section-divider"></div>
+    <div class="timeline fade-in">
+      
+      <div class="timeline-item">
+        <div class="timeline-date">DEPUIS 2023 · En cours</div>
+        <div style="display:flex; align-items:center; gap:1.2rem; margin-bottom:1rem;">
+          <img src="https://www.google.com/s2/favicons?domain=h3campus.fr&sz=256" alt="Logo H3 Campus" style="width:72px; height:72px; border-radius:12px; object-fit:contain; border:2px solid rgba(0,212,255,.3); flex-shrink:0; background:#fff; padding:4px;"/>
+          <div>
+            <div class="timeline-company" style="font-size:1.3rem; color:var(--accent);">H3 Campus</div>
+            <div class="timeline-role" style="color:var(--white); font-weight:600; font-size:1.05rem; margin-top:0.2rem;">BTS SIO option SISR</div>
+          </div>
+        </div>
+        <div class="timeline-desc">
+          <p>Actuellement en préparation du Brevet de Technicien Supérieur Services Informatiques aux Organisations (SIO), spécialité Solutions d'Infrastructure, Systèmes et Réseaux (SISR).</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">AVANT 2023</div>
+        <div style="display:flex; align-items:center; gap:1.2rem; margin-bottom:1rem;">
+          <div style="width:72px; height:72px; border-radius:12px; border:2px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; font-size:2rem; background:rgba(255,255,255,0.05); flex-shrink:0;">🎓</div>
+          <div>
+            <div class="timeline-company" style="font-size:1.3rem; color:var(--white);">Lycée Le Corbusier à Poissy</div>
+            <div class="timeline-role" style="color:var(--muted); font-weight:600; font-size:1.05rem; margin-top:0.2rem;">Baccalauréat STMG</div>
+          </div>
+        </div>
+        <div class="timeline-desc">
+          <p>Obtention du Baccalauréat Sciences et Technologies du Management et de la Gestion (STMG).</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="competences" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="section-label">// 03 — Skills</div>
+    <h2 class="section-title">Compétences techniques</h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🌐</div>
+        <div class="skill-card-title">Réseaux</div>
+        <p style="font-size:.78rem; color:var(--muted); margin-bottom:.8rem; line-height:1.55;">
+          Je comprends comment les machines communiquent entre elles. Le DNS traduit les noms de domaine en adresses IP,
+          le DHCP distribue automatiquement les adresses IP, le VPN crée un tunnel sécurisé, et le pare-feu filtre le
+          trafic réseau.
+        </p>
+        <div class="skill-tags">
+          <span class="tag">DNS</span>
+          <span class="tag">DHCP</span>
+          <span class="tag">VPN</span>
+          <span class="tag">Firewall</span>
+          <span class="tag">Wi-Fi</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🖥️</div>
+        <div class="skill-card-title">Systèmes</div>
+        <p style="font-size:.78rem; color:var(--muted); margin-bottom:.8rem; line-height:1.55;">
+          J'administre des postes Windows et des serveurs. Active Directory permet de gérer les utilisateurs et leurs
+          droits en entreprise depuis un point central. J'effectue aussi des sauvegardes régulières pour protéger les
+          données.
+        </p>
+        <div class="skill-tags">
+          <span class="tag">Windows 10/11</span>
+          <span class="tag">Windows Server</span>
+          <span class="tag">Linux (Debian)</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">Sauvegarde</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🔒</div>
+        <div class="skill-card-title">Sécurité</div>
+        <p style="font-size:.78rem; color:var(--muted); margin-bottom:.8rem; line-height:1.55;">
+          Je mets en place des mesures pour protéger le réseau et les données : antivirus sur chaque poste, pare-feu
+          pour bloquer les accès non autorisés, gestion stricte des droits utilisateurs, et HTTPS pour les échanges web
+          chiffrés.
+        </p>
+        <div class="skill-tags">
+          <span class="tag">Antivirus</span>
+          <span class="tag">Pare-feu</span>
+          <span class="tag">Gestion des droits</span>
+          <span class="tag">Mots de passe</span>
+          <span class="tag">HTTPS</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">⚙️</div>
+        <div class="skill-card-title">Virtualisation</div>
+        <p style="font-size:.78rem; color:var(--muted); margin-bottom:.8rem; line-height:1.55;">
+          La virtualisation permet de faire tourner plusieurs machines sur un seul PC physique. J'utilise VirtualBox et
+          VMware pour mes TP, et Proxmox pour des environnements plus professionnels avec gestion centralisée des VMs.
+        </p>
+        <div class="skill-tags">
+          <span class="tag">VMware</span>
+          <span class="tag">VirtualBox</span>
+          <span class="tag">Proxmox</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">💾</div>
+        <div class="skill-card-title">Scripting</div>
+        <p style="font-size:.78rem; color:var(--muted); margin-bottom:.8rem; line-height:1.55;">
+          Les scripts permettent d'automatiser des tâches répétitives. PowerShell s'utilise sur Windows (ex : créer des
+          comptes en masse), et Bash sur Linux (ex : automatiser une sauvegarde). Cela fait gagner du temps et évite les
+          erreurs.
+        </p>
+        <div class="skill-tags">
+          <span class="tag">PowerShell</span>
+          <span class="tag">Bash</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">📋</div>
+        <div class="skill-card-title">Outils & Services</div>
+        <p style="font-size:.78rem; color:var(--muted); margin-bottom:.8rem; line-height:1.55;">
+          GLPI est un logiciel de gestion du parc informatique : il sert à inventorier le matériel, créer des tickets
+          d'incidents et suivre les demandes des utilisateurs. SSH permet de se connecter à distance à un serveur de
+          façon sécurisée.
+        </p>
+        <div class="skill-tags">
+          <span class="tag">GLPI</span>
+          <span class="tag">FTP/SFTP</span>
+          <span class="tag">SSH</span>
+          <span class="tag">Messagerie</span>
+          <span class="tag">Imprimantes réseau</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALTERNANCE -->
+  <section id="alternance">
+    <div class="section-label">// 04 — Alternance</div>
+    <h2 class="section-title">Mon Alternance</h2>
+    <div class="section-divider"></div>
+    <div class="timeline fade-in">
+
+      <div class="timeline-item">
+        <div class="timeline-date">DEPUIS 2023 · En cours — Alternance BTS SIO SISR</div>
+        <div style="display:flex; align-items:center; gap:1.2rem; margin-bottom:1rem;">
+          <img
+            src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADIAMgDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIAQYCBAUDCf/EAEQQAAEDBAECBAQDBQQFDQAAAAEAAgMEBQYRIQcSEzFBUQgiYXEUMoEVFmKRoSRCUqIXJXJz0SMzNENVgoOUo7LB0uL/xAAbAQEAAgMBAQAAAAAAAAAAAAAAAwQBAgUGB//EACsRAAICAgAFAwMEAwAAAAAAAAABAgMEEQUSITFBEzJRFCKhFWGBkXHB8P/aAAwDAQACEQMRAD8AhRYQ+SFfRjjN6AQoPND5p2MGUREAREQBERAEREAREQBERAEREAREQBERAEREAREQAFN/RY0mk2DKIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgOKyECFEgZREQBEWOEA2sr1MXxy+ZPdWWyw22ouFS7ktiaAGjeu5zjoNb9SQFL9u+GLNp6ZstZdrJRyOHERle9wPsSG6/kSql+dRT0nLqbxrnLsiDEUnZz0NzvFqV1a2khvFG1vc+ShcX9gA2S5hAd5A8gEBReFJVlVWrcJbEoSj3OSLishTp7NDKIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCzFHJLMyKJjnve4Ma1vmSToD+elxK2XpVTwVXU7F4Kg7jddqbvHuPEb/+R+qivnyVufwbRW3ouz0fwW3YFiFNa6WJpq5GNfW1Gvmnk1ySTzoEkAeg+pJOx5BWVtDZ6qrt1tdc6uKMuipGyiN0zt/lDjwD5/yX3uNdSW+KOatqYqeN8rIWOkf2gvee1rfuSQB9StVocqo6q35FRXO6UturbTUTQzSmRgMMTh3QS6dwB4bmnnzLT9l4OTnbNyOomkfaprbvcnUV/wAaqY6qhEbo6u0zNbG97t86eeY5m6LSx3ykkglp+YfPHKPBsjoaipoLRaKnU7mVMb6FjZIZR+ZkrHN7mPB3sO59fIhQxjfX6xW3IKR9c6aanq6Lw7s+GD5fxTD2sqGgc6e0HY0OPD/wnev4/wBaLJautWQ5b+DuJsd4p2Q9jGDxO+NrA2QtJA57Xevk4fZXIYN73pCU4eSXc76HdP8AJGzQ2+lhsV1iaHNkt7Q0De+3vhHy9p0fINPB0VULMcfuWK5JWWG7RCOppnacR+WQHkPb/CRohWNtXxD4RVZVbbnWWyrtkhoJ4KqpLDIB87THGOzZcOHHZA7S7Q8yoY64Z5T9QMpgutPbBRNp6f8ADd4cCZgHucH+Q0NOHB3rfmV1eF/Vwnyy3yle9Qcenc0IeSLv4/Z7pkF4p7RZqKWsrql3bFFGB9ySTwAACSTwAOVZbBfhis8NIybMLrU1lboF1PSEMhZ9O4gud9x2/ZdLK4hVjPUiCulzW0VaKK4986WdJbQBb5sJu9VKWd/iUlNXVP8A6jNgO43rf6chRX1L6P4/Bbay7YfcK2jNHC6ontt3p5ad5Y0cmJ0jW9x/hO974Poq9XGKbHrTRmWPKKIMWCpWh6A9RpW9zKS2OHb3dra+Mu+3tv8AXX1UY19HV2+unoK6nfT1VPIY5YnjTmOHmCFfqya7HqD2RSg49zroiKc0CIiAIiIAiIgCIiAIiIAvRxX9o/vRav2RGZLg2sidStHm6UPHYP56XnFeph14dj+X2m9iLxhQ1UdQYidCQNcCW/cjevqochv03pbN6/cW/wCsGddPKvH7phmTX5tFWTQtbIaeCWo/DSjT2kuazRLXBp1vZ16KmFTPPVVEk9RPLLM9xL5HuLnPPuSeSVPGdVZxvHMkyTHqq25HimZSvDoqmQiaiqpC5xPZ6kaOvIjtb7bdAn0XK4XQopss2Wm4WXFKH/RtWZne6irZFJUGgttPTdm5ajsLu+RzgdRtA5AGyeOPNbRbsGtWU9PDcrdaayx3i0Nh/Gxu8R0FbA5wZ+IiL/J/mS0Ht44HK+vSXJ8RrsapMMzmoko6e33Rlyt1UITLG4/9ZBK0Ansdzz/Edka5kzrx1wxaXCayx4pcH3G4VzAzxIo3tZBHsFziXAbOuAB77OtcxW2ZHq8kU977+NG1ai1tmtXSotX7813Tq29J7bdrPbQ2GolpYdV/YAO6YTcfNs8AkbPG1BN9pI6C8V1HC2qbBDVSRRtqo+yXta7Q72/3Xa8x6EFWT6edW+m1NJcsxulRW0N/uVPBHcaJtOZIpXwt7Q+EtadbHoXDXr5bNe87vX7357db3TweDHcazuiiP5mDgNLvrrW/upMB21zltNf5+TE1HwyyPwc4dHb8VnzGrgH4q6PMVMXt5ZTsOjr27ng/o0Ld+sufZNiclvt+M4hV3qruB7WVHa4wRu3oMPbz3evJaNevnrxsrprkLniHSbGLhPaKVtD49zrKR3ZNHRw9rA1jh5F7+CfPZ9u4H1M8z+tsVkzS500EL6awRQ0sEjtkzVsgafPfLGeJFsa3vu59uJbJ3Xc0uuyer7ERh8RPVPNcWyG0Wmy3yGgqmWyKS4Mp6eN7TUuJJ/O1xDdDYG/I8qLMx6xZvluO/sG91lLLRue18vhUzWOl7SCA4jjQIB4A8guxjnS7qB1KoazLqWWCtdNUv7pKqqDXzO3yW79N8DegPIeS0vJccvGMXl1oyChnt9WCPklZw5pOg4EcOb9QSu7iU40Fy9HJf2QP1HLfgmDEI+i12q7bBZL3kmJ38hop657vk8fjRJ2RyfQFoO9LSeukuRTdQahmVUNDS3WGFkUklJGWR1bW77ZuSdlw+2tAaGlaOz9Ful0VuioP3foqx0cTS+SSRxlcCDpxIdsbOzxocceXEAfFBh15xzKaW4VV0qbla6iAU1DJUDufTiMb8FxA5ADthx5PO9kbNXBvreV0b/kWx3Eh5ERekKQREQBERAEREAREQBERAERYQyguXqt26V9P/wB/6e9U1Lc2U93oaUVNJROjGqkdxDh3bHbz2jfPLx7LS5Y3xSOikaWSMJDmOGixw2CCPQg7UMLoTm4R7rubtNrbOK4aW1dMcWtmY5O2xV99bZ6ieNwopXweIySbY1GeR2k+h9SNeZC6Wa4nfMOvstnvlI6CZnLJACY5m/4mO1pzf6+4B4WPqIczr8m0a3KPMjfKjHJqz4dX3iutH7OuOP3ERNlfTiJ89NMIzp/ALyHSAgnfH6qMrHUx0N6oaqbfhw1EcjtezXgn+gK2isyDqRmmPSW2equt2tFrhEkzI2B0cTGjW5C0c6A2C4n8pPoV4+A0tFWZzYKW59v4Ge5QR1HcflMZkaHA/Qg8/TaqUpxhZt77m6LZW28VFw6yjNrdbrlPi5x78DHXx0r3CR/iiXubHrxHN9O4NOyPblQllXUez1/RMYi2Opbfqm5Pqq+Z7AGTuMzpHS929knbBogEa16Dc09R5OoV6zWoseFX6345bLHQQ1NVLLoeIZS/t57DpobGeOAOd741UTJJqurv9wqKysiqqh9TI6WeEARyvLiXPaAANE8jQXL4bjQvluXjRYcuWOywfTfOqvDsEt11xuzSXnH3xBl4pYpXGooK1vEkvIOo5QA/RHaDvRbvR+PxP5JaMs6c4hfqWmlpq2tnkfTx1MWpBAAWyA63wXBmj6+YUCWO9XmxVZq7Lday3TkdrpKaUsLh7HXmPuuN8vN3vtc6uvVzqrhUuGjLUSFx+w9h9Ffhw1Ru9ReH/wAiF3bWiWcQ6pZtfK+wWjGWxU+RxU5ofxElS3wK6Fu3RteyQdoe35tOB2S4++l73xEV1/puktosWa3ihrsnmuZq5o6YsHgQBjwAWtA4HcOdc86J0tD6bYLZs3w67w26pqYMwtodVRU7yBBU0+gC0H0eHE8kjlzfQnUcSVEszy+Vznu93HZWlWNVZdzV9OV/H+/gxKzS0YCLAWV2iqEREAREQBERAEREAREQGCi+tHTVFbW09FSxOlnqJWxRMbyXOdwB/Mq6fSTopjWJWqmqbrQU90vbmtfPUVDBIyN+uWxNI0ADx3a2fPjgChncRrxEtrZLVU7H0KgYfkVwxXIqS+2uTsqqZ3c32eDw5rh6tIJBClPrPjlDmGOQdWcNh3TVh1eKVjR30s2gHPOh767uPUO8jxbqtt1vrqM0ddQUtVTesM0LXsP6EaUdS9Nxitzqb1gUMbIaoBtysEz9U1WwA/8ANE8RyAE63tp3o6B2uDLiqnYrEtNflfBc9H7eUpA0kFpDnNLSC1wOiD7qyfSLP8b6g2WHBuqUVNW1bOKKtqR2io+heCCyX02CO4cef5tb6idG2V7anIunLH1VI1/9tsroyytoH+ZZ4R50PRvnogt7gQVDFXS1NLO6GqhfDI06cx7C1wP1BAIXXlKnOrTUtNfghgp1S0WT6251jGA4jUdOMDhpYKqaN0dWYPmFKxw07ucdl0zhxzyBydcBVruFHWW64T0NdA6mq6aQxyxE/Mx49D7FSr0X6V3G410WU5dSOteN28GqlfVNLPHawd2g06PZxsuI1oaGyeI3yu8Ov+U3a8lgZ+OrZagD1aHvJAP2BCYUY1t1w6/L/c1sb9zJPoOsdju1DBB1BsFyra9tJ+Bmr7XWvglq6cc9kzGuaHt2STskbcSANlRVk1M+35BXUclBUUBjmd201SdyxMPLGu9z2kc+vmvPkbtTvNjTOsnT2nvlm8P99bJTspbhT61+NjaD4biT/fLRw462e5p40Rs1DDkml0f4MKx2LT7kEjkLP6rlPBLBK+KVr43scWvY9va5pHBBHmCDxorgF1OYgaaJAx7qQ7HumNdidnssFJX3AltbeBKDLLCdjtA18p0e3ezoE6AJ2I8XetFqul4rRRWi31NfUlpeIqeJ0jtDz4aCV98atsdyy622euM0UE9ZFTzuZxIxrpGtOgfUbPmFVhGqtya792SNuetnmBZXp5raGWDL7vZY5TLHQVklOxztFxY1xDSdeuv/AJXktKswkpRUl5NJLT0c0RFk1CIiAIiIAiIgCIsFASF8OMVLL1qxxtX2eGJnkd/5e8RPLP17w3X10r5b2vzSt1dVW2401fRSmGpppWzQyDzY9p20/wA1eTon1StfUCzNYXRUl7pmAVtEX6O96MjN8lhP6tJ0fQnzHHMezm9WK2i9jWL2skvXG0QHQRefLbRpub4e28vbdbRWy2XIYW9sFyp2AnX+CVp4lj/hd5ehHKhLI+s/ULBru60Zpilrqq6Mbhq4i9jJ2/4muGwfqB2keRAVniNrxcvxexZXanWy/W+Gtp3A6D28sPu13m0/UEK1j3Qg9TW0ayWylXU3q9lub04oKySCgtmwTSUbS1r9HY7ySS7nR0eNgHWwFHg5Vhcw+F26wTyS4rfaeppySY6eua6ORo/w+I0EO++mqOrp0W6mWx5E+L1M7fMOpHtn2Ps07/ovUY2ViRj9jSKV1c5PZoBC9/AMvvOEZJDfLLK0StBZNE8bjmjPmx49uAfoQCuNXhmZUj3NqcRv8Xb6ut8v/wBV12YvlMrgyPGL28+zaCXf/tVyydVlbTa0yGNc09onzIMbw7rlbJclwypitOWRN/ttDNoeKfL5wB9tSgcjQcN/lgDJ8bvuL3N1uv8AbKigqG+TZWjTh7tcOHD6gkLasS6c9WGXeCtsOM3231kZ3HUuH4Us/V5H/D3U75JlOVYhiNGOsVixy/U1VKIBFTyAzkkHbnROZ4btepYRrYXJje8WShXJTXxvqWFVzd0Vx6bZveMCvsl4srKV80sDqd7aiIvaWkg+hB82jyK2HotZbznPWOiur4DUeFcP2lc6hoDY2/OZPTgFzhoD6n0BIljp1hnSPqNWPuVqwLIKOij5llqJXRUnePNjHNlLnH3DeB664U94tjtkxm3C32G10tvpu7uLIIw3uPu4+bj9Tsqvl8TgublhqTN4Ua0abeeiPTy8XWtutwsz5q2tmfNLKaqYHucdnQDwB/JV/wDiE6LQ4TbmZLjs9TNaC9sc8U2nPpy7hrg4AbaTxzyCR574uUPJaD8QLKd3RvJhUnTBRFzf9sOBZ/mAXOw8y2FsUntdiayuMolCURF7g5YREQwEREAREQBERAY1yuxQVlbbq2Gut1XNSVUL++OaF5Y9h+hHIXwWViUVJafYyWI6afEtcaNkVDm1Aa+Mab+No2hso/iewntd9SCPsVP2H9RsMyrtbZb/AEk0zh/0d7/DmH/hu07+i/PgI5xC4uRwaqx7h0LMMiXk/TQEHyWV+e2M9TM7x1jY7XlVzjib5RSSCaMf92QOCkOyfE1nFKxrLnQ2i4tHm4RPhef1a7X9FzLeC3w9rTJ/qYeS4ywBpV5wv4hMhyeolpbT00qLlNC0Of8AhbiNNBOtncegP1W2PzXq9WN/1f0jjpe7ydWXmI6+4born2Ytlb1Pp/JNGSktktcLpXW62+1Upq7lV09FTt/NLPK1jG/ckqIK6k+Ia/sLPx+M4xC/gthLpZNfdwd/QhdCl+Hlt0rWV+dZzecgqAOWD/k2j6bJcdfbSKqC98v6MtnZzX4hLOyq/Y2CWyqya8SO7IfCid4Jd7gDT36+gA/iXl4x0hyLObvFlfWGtdNJoeDaIiA1jPRriOGD17Wnn1O9hTFhmFYviNMYMes1LQ9w0+Rre6R/+087c7y9StkIW0rlWtVL+fIR1bXb6O2UUVFQU8VLSwsEcMMLAxkbR5AALtAaWV162qp6OB89TMyGKNpc573BrWgeZJPA/VVesjKR91Wf4wOolO+iZgVsmD5XPbLci077QNOZF9ydOPtoe67vWj4haWjhnsmCyMqKzRZJctbjZ/ugfzu/i/KPTuVWqypnq6qSqqpnyzSuL3yPO3OceSSTySTzsru8K4ZKUvVsWtdipffr7UfNERepKIREQBERAEREAREQBERAFjQWUQyEREMGy9Ns2u2B5HHerVp/HZPA86ZNGfNjteX0I8iFbbB+vuBZHTMFZWmx1mh3w1p0zf8ADIPlI+p19lSRYXOy+G1ZL5n0ZPXc4rR+iUGa4hUt7qfJ7LN/u6+J2/8AMvv+8+N/9v2v/wA3H/xX5zfqi536Cmvf+CVZP7H6G1me4XRNLqnKrHHr0NfHv+W1q97699MLWxxOQiseP7lLA95P2Og3+qo0nmFvHgUF7pMxLKfgs7mHxRxNa+LF8blc8flmuEoaP1jYd/5goOzjqLluZSf6+u080GyW0kbvDgb7fIOCR7u2fqtS7VkLoUcOop9qI5ZEpLQThCmlf2QSYCysBZQBERAEREAREQBERAEREAREQBERAEREAREQyFjSyiAwAsoiGAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiID/9k="
+            alt="Logo de l'entreprise Silence des Justes"
+            style="width:72px; height:72px; border-radius:12px; object-fit:cover; border:2px solid rgba(0,212,255,.3); flex-shrink:0; background:#1a3a6e;" />
+          <div>
+            <div class="timeline-company" style="font-size:1.3rem; color:var(--accent);">Association Le Silence des
+              Justes</div>
+            <div class="timeline-role"
+              style="color:var(--white); font-weight:600; font-size:1.05rem; margin-top:0.2rem;">Assistant
+              Administrateur Réseau & Systèmes</div>
+          </div>
+        </div>
+
+        <div class="timeline-desc"
+          style="background:rgba(0,212,255,0.03); border:1px solid rgba(0,212,255,0.1); border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; border-left:3px solid var(--accent);">
+
+          <!-- PRÉSENTATION DE L'ENTREPRISE -->
+          <h4
+            style="font-family:'JetBrains Mono', monospace; font-size:0.9rem; color:var(--white); text-transform:uppercase; margin-bottom:1rem; letter-spacing:0.1em; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:0.5rem;">
+            <span style="color:var(--accent); margin-right:0.5rem;">#</span>Présentation de l'association
+          </h4>
+
+          <div
+            style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:1rem; margin-bottom:1.5rem;">
+            <div
+              style="background:rgba(0,0,0,0.25); padding:0.8rem; border-radius:6px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+              <div
+                style="font-size:0.7rem; color:var(--muted); font-family:'JetBrains Mono', monospace; margin-bottom:0.4rem; letter-spacing:0.05em;">
+                CRÉATION</div>
+              <div style="font-size:1.2rem; color:var(--accent); font-weight:800;">1996</div>
+            </div>
+            <div
+              style="background:rgba(0,0,0,0.25); padding:0.8rem; border-radius:6px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+              <div
+                style="font-size:0.7rem; color:var(--muted); font-family:'JetBrains Mono', monospace; margin-bottom:0.4rem; letter-spacing:0.05em;">
+                COLLABORATEURS</div>
+              <div style="font-size:1.2rem; color:var(--accent); font-weight:800;">~ 400</div>
+            </div>
+            <div
+              style="background:rgba(0,0,0,0.25); padding:0.8rem; border-radius:6px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+              <div
+                style="font-size:0.7rem; color:var(--muted); font-family:'JetBrains Mono', monospace; margin-bottom:0.4rem; letter-spacing:0.05em;">
+                BÉNÉFICIAIRES</div>
+              <div style="font-size:1.2rem; color:var(--accent); font-weight:800;">+ 500</div>
+            </div>
+            <div
+              style="background:rgba(0,0,0,0.25); padding:0.8rem; border-radius:6px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+              <div
+                style="font-size:0.7rem; color:var(--muted); font-family:'JetBrains Mono', monospace; margin-bottom:0.4rem; letter-spacing:0.05em;">
+                LOCALISATION</div>
+              <div style="font-size:1.2rem; color:var(--accent); font-weight:800;">Île-de-France</div>
+            </div>
+          </div>
+
+          <p style="margin-bottom:2rem; line-height:1.75; font-size:0.95rem;">
+            Fondée en 1996 par Stéphane Benhamou (qui a notamment inspiré le film <em>Hors Normes</em>), <strong>Le
+              Silence des Justes</strong> est une association reconnue dédiée à l'accompagnement, la scolarisation et
+            l'insertion professionnelle des personnes atteintes de troubles du spectre de l'autisme (TSA). L'association
+            gère de multiples structures médico-sociales et éducatives (IME, SESSAD, foyers) pour répondre aux besoins
+            spécifiques de chaque individu.
+          </p>
+
+          <!-- MISSIONS -->
+          <h4
+            style="font-family:'JetBrains Mono', monospace; font-size:0.9rem; color:var(--white); text-transform:uppercase; margin-bottom:1rem; letter-spacing:0.1em; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:0.5rem;">
+            <span style="color:var(--green); margin-right:0.5rem;">#</span>Mon rôle & mes missions
+          </h4>
+
+          <p style="margin-bottom:1.2rem; line-height:1.75; font-size:0.95rem;">
+            Au sein de cette structure très engagée, j'assure le maintien en condition opérationnelle de l'ensemble de
+            l'infrastructure informatique (postes de travail, serveurs, réseau). Mon objectif est de garantir aux
+            équipes éducatives, médicales et administratives un outil de travail fiable et sécurisé, indispensable à
+            leur mission quotidienne.
+          </p>
+
+          <ul class="timeline-tasks">
+            <li><strong>Administration Système :</strong> Gestion de l'Active Directory, création des comptes
+              utilisateurs, gestion des droits d'accès et des stratégies de groupe (GPO).</li>
+            <li><strong>Gestion Réseau :</strong> Déploiement et maintenance des équipements réseaux (Switchs, Routeurs,
+              Bornes Wi-Fi), configuration des services DHCP et DNS.</li>
+            <li><strong>Support & Assistance :</strong> Dépannage matériel et logiciel, gestion des tickets via GLPI,
+              accompagnement des utilisateurs sur Windows 10/11 et la suite Office.</li>
+            <li><strong>Sécurité :</strong> Mise en place de politiques de sauvegarde régulières, gestion de l'antivirus
+              centralisé et du pare-feu pour protéger les données médicales sensibles.</li>
+            <li><strong>Gestion de Parc :</strong> Suivi de l'inventaire matériel et logiciel, préparation et
+              déploiement de nouveaux postes de travail.</li>
+          </ul>
+        </div>
+
+      </div>
+  </section>
+
+  <!-- DOCUMENTATION TECHNIQUE -->
+  <section id="documentation">
+    <div class="section-label">// 05 — Documentation Technique</div>
+    <h2 class="section-title">Mes Réalisations en Alternance</h2>
+    <div class="section-divider"></div>
+    
+    <div class="fade-in" style="background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:2.5rem; margin-bottom:2rem;">
+      <h3 style="font-size:1.5rem; color:var(--white); margin-bottom:1rem; font-weight:800;">Introduction</h3>
+      <p style="color:var(--text); line-height:1.7;">
+        Cette documentation regroupe les procédures techniques et les schémas d'infrastructure relatifs aux projets présentés dans mon portfolio. Elle sert de preuve technique pour l'épreuve E5 du BTS SIO.
+      </p>
+    </div>
+
+    <div class="projects-grid" style="grid-template-columns: 1fr;">
+      
+      <!-- REALISATION 1 -->
+      <article class="project-card fade-in" style="padding:2.5rem;">
+        <div class="project-header" style="margin-bottom: 1.5rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div class="project-icon" style="background:rgba(0,212,255,0.1); padding:0.8rem; border-radius:8px; border:1px solid rgba(0,212,255,0.2);">🖥️</div>
+            <h3 style="font-size:1.4rem; color:var(--white); font-weight:800;">Réalisation n°1 : Déploiement et Masterisation de Postes Clients</h3>
+          </div>
+        </div>
+        
+        <h4 style="color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:0.9rem; margin-bottom:0.8rem; text-transform:uppercase;">1. Contexte</h4>
+        <p style="color:var(--text); line-height:1.7; margin-bottom:1.5rem;">
+          Au sein de l'association Silence des Justes, j'ai dû standardiser le parc informatique pour faciliter la maintenance et réduire le temps de préparation des nouveaux postes.
+        </p>
+
+        <h4 style="color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:0.9rem; margin-bottom:0.8rem; text-transform:uppercase;">2. Procédure Technique</h4>
+        <ul style="color:var(--text); line-height:1.7; padding-left:1.5rem; display:flex; flex-direction:column; gap:0.8rem;">
+          <li><strong style="color:var(--white);">Étape 1 : Création du Master.</strong> Installation d'un Windows "propre" sur une machine de référence, installation des logiciels de base (Office, Antivirus, GLPI Agent) et exécution de sysprep pour généraliser l'image.</li>
+          <li><strong style="color:var(--white);">Étape 2 : Capture de l'image.</strong> Utilisation d'un outil de capture (ex: Clonezilla ou WDS) pour transformer l'installation en fichier image.</li>
+          <li><strong style="color:var(--white);">Étape 3 : Déploiement.</strong> Injection de l'image sur les nouveaux postes via le réseau (PXE) ou clé USB bootable.</li>
+          <li><strong style="color:var(--white);">Étape 4 : Post-configuration.</strong> Nommage du poste, jonction au domaine Active Directory et vérification des mises à jour.</li>
+        </ul>
+      </article>
+
+      <!-- REALISATION 2 -->
+      <article class="project-card fade-in" style="padding:2.5rem;">
+        <div class="project-header" style="margin-bottom: 1.5rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div class="project-icon" style="background:rgba(0,255,153,0.1); padding:0.8rem; border-radius:8px; border:1px solid rgba(0,255,153,0.2);">🗄️</div>
+            <h3 style="font-size:1.4rem; color:var(--white); font-weight:800;">Réalisation n°2 : Administration Active Directory et GPO</h3>
+          </div>
+        </div>
+        
+        <h4 style="color:var(--green); font-family:'JetBrains Mono',monospace; font-size:0.9rem; margin-bottom:0.8rem; text-transform:uppercase;">1. Objectif</h4>
+        <p style="color:var(--text); line-height:1.7; margin-bottom:1.5rem;">
+          Centraliser la gestion des 400 collaborateurs de l'association et sécuriser leurs environnements de travail.
+        </p>
+
+        <h4 style="color:var(--green); font-family:'JetBrains Mono',monospace; font-size:0.9rem; margin-bottom:0.8rem; text-transform:uppercase;">2. Détails de l'Infrastructure</h4>
+        <ul style="color:var(--text); line-height:1.7; padding-left:1.5rem; display:flex; flex-direction:column; gap:0.8rem;">
+          <li><strong style="color:var(--white);">Rôle :</strong> Contrôleur de domaine (DC) sous Windows Server.</li>
+          <li><strong style="color:var(--white);">Unités d'Organisation (OU) :</strong> Structuration par services (Administratif, Médical, Éducatif).</li>
+          <li><strong style="color:var(--white);">GPO mises en place :</strong>
+            <ul style="padding-left:1.5rem; margin-top:0.5rem; display:flex; flex-direction:column; gap:0.4rem; list-style-type:circle;">
+              <li>Mappage automatique des lecteurs réseaux selon le groupe de l'utilisateur.</li>
+              <li>Déploiement automatique de l'agent GLPI pour l'inventaire.</li>
+              <li>Restriction du Panneau de configuration pour les utilisateurs standards.</li>
+            </ul>
+          </li>
+        </ul>
+      </article>
+
+      <!-- REALISATION 3 -->
+      <article class="project-card fade-in" style="padding:2.5rem;">
+        <div class="project-header" style="margin-bottom: 1.5rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div class="project-icon" style="background:rgba(123,94,167,0.1); padding:0.8rem; border-radius:8px; border:1px solid rgba(123,94,167,0.2);">🖧</div>
+            <h3 style="font-size:1.4rem; color:var(--white); font-weight:800;">Réalisation n°3 : Segmentation Réseau (VLAN)</h3>
+          </div>
+        </div>
+        
+        <h4 style="color:var(--accent2); font-family:'JetBrains Mono',monospace; font-size:0.9rem; margin-bottom:0.8rem; text-transform:uppercase;">1. Schéma de principe</h4>
+        <p style="color:var(--text); line-height:1.7; margin-bottom:1rem;">
+          Pour isoler les flux et sécuriser les données médicales, le réseau a été segmenté en 3 VLANs principaux :
+        </p>
+        <ul style="color:var(--text); line-height:1.7; padding-left:1.5rem; display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem;">
+          <li><strong style="color:var(--white);">VLAN 10 (ADMIN) :</strong> Postes administratifs et serveurs.</li>
+          <li><strong style="color:var(--white);">VLAN 20 (PRO) :</strong> Équipes éducatives et médicales.</li>
+          <li><strong style="color:var(--white);">VLAN 30 (GUEST) :</strong> Accès Wi-Fi invités avec isolation complète du reste du réseau.</li>
+        </ul>
+
+        <h4 style="color:var(--accent2); font-family:'JetBrains Mono',monospace; font-size:0.9rem; margin-bottom:0.8rem; text-transform:uppercase;">2. Configuration (Commandes Cisco types)</h4>
+        <div style="background:rgba(0,0,0,0.5); padding:1.2rem; border-radius:8px; border:1px solid rgba(255,255,255,0.05); overflow-x:auto;">
+          <pre style="font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:#a3b8cc; line-height:1.5;"><code><span style="color:var(--white)">Switch(config)#</span> vlan 10
+<span style="color:var(--white)">Switch(config-vlan)#</span> name ADMIN
+<span style="color:var(--white)">Switch(config)#</span> interface FastEthernet 0/1
+<span style="color:var(--white)">Switch(config-if)#</span> switchport mode access
+<span style="color:var(--white)">Switch(config-if)#</span> switchport access vlan 10</code></pre>
+        </div>
+      </article>
+
+      <!-- REALISATION 4 -->
+      <article class="project-card fade-in" style="padding:2.5rem;">
+        <div class="project-header" style="margin-bottom: 1.5rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div class="project-icon" style="background:rgba(255,107,107,0.1); padding:0.8rem; border-radius:8px; border:1px solid rgba(255,107,107,0.2);">🎫</div>
+            <h3 style="font-size:1.4rem; color:var(--white); font-weight:800;">Réalisation n°4 : Gestion du support avec GLPI</h3>
+          </div>
+        </div>
+        
+        <h4 style="color:#ff6b6b; font-family:'JetBrains Mono',monospace; font-size:0.9rem; margin-bottom:0.8rem; text-transform:uppercase;">1. Mise en œuvre</h4>
+        <ul style="color:var(--text); line-height:1.7; padding-left:1.5rem; display:flex; flex-direction:column; gap:0.8rem;">
+          <li><strong style="color:var(--white);">Installation :</strong> Serveur Debian avec pile LAMP (Apache, MariaDB, PHP).</li>
+          <li><strong style="color:var(--white);">Inventaire :</strong> Utilisation de l'agent FusionInventory/GLPI Agent pour remonter automatiquement les caractéristiques matérielles des PC (CPU, RAM, Disque, Logiciels installés).</li>
+          <li><strong style="color:var(--white);">Ticketing :</strong> Mise en place d'un collecteur d'emails pour transformer les messages d'assistance envoyés par les salariés en tickets directement dans GLPI.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="section-label">// 06 — Projets & TP</div>
+    <h2 class="section-title">Projets & TP</h2>
+    <div class="section-divider"></div>
+    <div class="projects-grid">
+
+      <article class="project-card fade-in">
+        <div class="project-header">
+          <div class="project-icon">🖧</div>
+          <span class="project-badge">Réseau</span>
+        </div>
+        <div class="project-title">Configuration réseau local</div>
+        <div class="project-desc">
+          Mise en place d'un réseau local avec configuration du routeur, des switches et du point d'accès Wi-Fi.
+          Attribution des adresses IP via DHCP et configuration du DNS.
+        </div>
+        <div class="skill-tags">
+          <span class="tag">DHCP</span><span class="tag">DNS</span><span class="tag">Wi-Fi</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-header">
+          <div class="project-icon">🗄️</div>
+          <span class="project-badge">Système</span>
+        </div>
+        <div class="project-title">Serveur Windows Server</div>
+        <div class="project-desc">
+          Déploiement d'un contrôleur de domaine Active Directory avec création des comptes utilisateurs,
+          groupes et gestion des droits d'accès dans un environnement virtualisé.
+        </div>
+        <div class="skill-tags">
+          <span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">VMware</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-header">
+          <div class="project-icon">🎫</div>
+          <span class="project-badge">Support</span>
+        </div>
+        <div class="project-title">Gestion du parc avec GLPI</div>
+        <div class="project-desc">
+          Installation et configuration de GLPI pour la gestion des tickets d'incidents et
+          le suivi de l'inventaire du parc informatique de l'association.
+        </div>
+        <div class="skill-tags">
+          <span class="tag">GLPI</span><span class="tag">Inventaire</span><span class="tag">Tickets</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-header">
+          <div class="project-icon">🐧</div>
+          <span class="project-badge">Linux</span>
+        </div>
+        <div class="project-title">Serveur Web Debian</div>
+        <div class="project-desc">
+          Installation et configuration d'un serveur web sous Debian avec Apache.
+          Mise en place du HTTPS et sécurisation des accès SSH.
+        </div>
+        <div class="skill-tags">
+          <span class="tag">Debian</span><span class="tag">Apache</span><span class="tag">SSH</span><span class="tag">HTTPS</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-header">
+          <div class="project-icon">💻</div>
+          <span class="project-badge">Virtualisation</span>
+        </div>
+        <div class="project-title">Environnement virtualisé Proxmox</div>
+        <div class="project-desc">
+          Création et gestion de machines virtuelles sous Proxmox et VirtualBox pour
+          les travaux pratiques et les tests d'infrastructure réseau.
+        </div>
+        <div class="skill-tags">
+          <span class="tag">Proxmox</span><span class="tag">VirtualBox</span><span class="tag">VM</span>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <div class="project-header">
+          <div class="project-icon">🔐</div>
+          <span class="project-badge">Sécurité</span>
+        </div>
+        <div class="project-title">Sécurisation du réseau associatif</div>
+        <div class="project-desc">
+          Mise en place d'une politique de sécurité pour l'association : pare-feu, gestion des mots de passe,
+          droits d'accès utilisateurs et antivirus sur l'ensemble du parc.
+        </div>
+        <div class="skill-tags">
+          <span class="tag">Pare-feu</span><span class="tag">Antivirus</span><span class="tag">Droits d'accès</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TABLEAU DE SYNTHÈSE -->
+  <section id="tableau">
+    <div class="section-label">// 07 — Tableau de Synthèse</div>
+    <h2 class="section-title">Portefeuille de compétences</h2>
+    <div class="section-divider"></div>
+    <div class="fade-in">
+      <div style="background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:2rem; text-align:center;">
+        
+        <!-- Image Viewer -->
+        <div style="margin-bottom: 2rem; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+          <a href="tableau_synthese.png" target="_blank" title="Cliquez pour agrandir">
+            <img src="tableau_synthese.png" alt="Tableau de synthèse des réalisations professionnelles" style="width: 100%; height: auto; display: block; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'" />
+          </a>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="tableau_synthese.png" download="Tableau_Synthese_Amine_Fariss.png" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; padding: 0.8rem 1.8rem;">
+            <span style="font-size: 1.1rem;">📥</span> Télécharger le tableau
+          </a>
+          <a href="tableau_synthese.png" target="_blank" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; padding: 0.8rem 1.8rem;">
+            <span style="font-size: 1.1rem;">👁️</span> Ouvrir en plein écran
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- VEILLE TECHNOLOGIQUE -->
+  <section id="veille">
+    <div class="section-label">// 08 — Veille Technologique</div>
+    <h2 class="section-title">Le Cloud Gaming</h2>
+    <div class="section-divider"></div>
+
+    <!-- HERO BANNER -->
+    <div class="fade-in" style="background: linear-gradient(135deg, rgba(0,212,255,0.08) 0%, rgba(123,94,167,0.1) 50%, rgba(0,255,153,0.05) 100%); border: 1px solid rgba(0,212,255,0.2); border-radius: 16px; padding: 2.5rem; margin-bottom: 3rem; position: relative; overflow: hidden;">
+      <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(0,212,255,0.15),transparent 70%);border-radius:50%;pointer-events:none;"></div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--green);background:rgba(0,255,153,0.08);border:1px solid rgba(0,255,153,0.2);padding:0.3rem 0.9rem;border-radius:999px;letter-spacing:0.1em;">VEILLE ACTIVE</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--accent);background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);padding:0.3rem 0.9rem;border-radius:999px;letter-spacing:0.1em;">SISR — INFRASTRUCTURE</span>
+        </div>
+        <h3 style="font-size:clamp(1.3rem,3vw,2rem);font-weight:800;color:var(--white);margin-bottom:1rem;">L'infrastructure au service de la performance</h3>
+        <p style="font-size:1rem;line-height:1.8;color:var(--text);max-width:800px;">
+          Le Cloud Gaming révolutionne l'industrie : au lieu d'exécuter le jeu localement, <strong style="color:var(--white);">tout le calcul est déporté sur des serveurs distants</strong>. Le joueur ne reçoit qu'un flux vidéo compressé et envoie uniquement ses commandes. La problématique SISR centrale : <strong style="color:var(--accent);">comment réduire la latence pour garantir une expérience fluide ?</strong>
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin-top:2rem;">
+          <div style="text-align:center;padding:1rem;background:rgba(0,0,0,0.3);border-radius:10px;border:1px solid rgba(0,212,255,0.1);">
+            <div style="font-size:1.8rem;font-weight:800;color:var(--accent);">&lt;20ms</div>
+            <div style="font-size:0.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:0.3rem;">LATENCE CIBLE</div>
+          </div>
+          <div style="text-align:center;padding:1rem;background:rgba(0,0,0,0.3);border-radius:10px;border:1px solid rgba(0,212,255,0.1);">
+            <div style="font-size:1.8rem;font-weight:800;color:var(--green);">35Mds$</div>
+            <div style="font-size:0.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:0.3rem;">MARCHÉ 2030</div>
+          </div>
+          <div style="text-align:center;padding:1rem;background:rgba(0,0,0,0.3);border-radius:10px;border:1px solid rgba(0,212,255,0.1);">
+            <div style="font-size:1.8rem;font-weight:800;color:var(--accent2);">4K/120fps</div>
+            <div style="font-size:0.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:0.3rem;">QUALITÉ CIBLE</div>
+          </div>
+          <div style="text-align:center;padding:1rem;background:rgba(0,0,0,0.3);border-radius:10px;border:1px solid rgba(0,212,255,0.1);">
+            <div style="font-size:1.8rem;font-weight:800;color:var(--green);">40Mb/s</div>
+            <div style="font-size:0.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:0.3rem;">DÉBIT REQUIS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONCEPTS CLÉS -->
+    <div class="fade-in" style="margin-bottom:3rem;">
+      <h3 style="font-size:1.4rem;color:var(--white);margin-bottom:1.5rem;font-weight:700;">⚡ Concepts techniques clés</h3>
+      <div class="skills-grid">
+        <div class="skill-card" style="border-left:3px solid var(--accent);">
+          <div class="skill-card-icon">📡</div>
+          <div class="skill-card-title">5G &amp; Fibre Optique</div>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem;">La 5G offre une latence inférieure à 1ms et un débit de plusieurs Gb/s. La fibre garantit une connexion stable et symétrique. Ces deux technologies sont le socle indispensable du Cloud Gaming mobile et fixe.</p>
+          <div class="skill-tags"><span class="tag">5G Sub-6GHz</span><span class="tag">FTTH</span><span class="tag">QoS</span></div>
+        </div>
+        <div class="skill-card" style="border-left:3px solid var(--green);">
+          <div class="skill-card-icon">🌐</div>
+          <div class="skill-card-title">Edge Computing</div>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem;">Plutôt que de centraliser dans un datacenter unique, l'Edge Computing déploie des nœuds de calcul à la périphérie du réseau, au plus près des utilisateurs. Chaque milliseconde gagnée améliore directement la jouabilité.</p>
+          <div class="skill-tags"><span class="tag">Edge Nodes</span><span class="tag">CDN</span><span class="tag">PoP</span></div>
+        </div>
+        <div class="skill-card" style="border-left:3px solid var(--accent2);">
+          <div class="skill-card-icon">🎮</div>
+          <div class="skill-card-title">Architecture GPU Serveur</div>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem;">Des clusters de GPU (NVIDIA A100, RTX 4090) effectuent le rendu graphique en temps réel. Le résultat est encodé en H.265/AV1 et transmis via UDP pour minimiser les délais de livraison du flux vidéo.</p>
+          <div class="skill-tags"><span class="tag">GPU Cluster</span><span class="tag">H.265</span><span class="tag">UDP/QUIC</span></div>
+        </div>
+        <div class="skill-card" style="border-left:3px solid #ff6b6b;">
+          <div class="skill-card-icon">⏱️</div>
+          <div class="skill-card-title">Gestion de la Latence</div>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem;">La latence totale est la somme de plusieurs délais : réseau, traitement serveur, encodage, décodage et affichage. Réduire chaque maillon de cette chaîne est le défi principal des ingénieurs d'infrastructure.</p>
+          <div class="skill-tags"><span class="tag">RTT</span><span class="tag">Jitter</span><span class="tag">Buffering</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 ÉTAPES -->
+    <div class="fade-in" style="margin-bottom:3rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+        <h3 style="font-size:1.4rem;color:var(--white);margin:0;font-weight:700;">🔍 Méthodologie de Veille — 5 Étapes</h3>
+        <a href="https://feedly.com/" target="_blank" style="text-decoration:none; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.3); color:var(--accent); padding:0.5rem 1rem; border-radius:6px; font-family:'JetBrains Mono',monospace; font-size:0.8rem; transition:all 0.3s;" onmouseover="this.style.background='var(--accent)'; this.style.color='#000';" onmouseout="this.style.background='rgba(0,212,255,0.1)'; this.style.color='var(--accent)';">
+          📋 Voir mon tableau de suivi (Feedly)
+        </a>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card" style="position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div>
+          <div style="font-size:2.5rem;font-weight:800;color:rgba(0,212,255,0.12);font-family:'JetBrains Mono',monospace;line-height:1;margin-bottom:0.5rem;">01</div>
+          <div class="skill-card-title">Définition des thèmes</div>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem;">Identification des axes : <em>Cloud Gaming, Edge Computing, 5G, latence réseau, protocoles UDP/QUIC</em>. Définition du périmètre en lien avec les compétences SISR.</p>
+          <div class="skill-tags"><span class="tag">Google Trends</span><span class="tag">Brainstorm</span></div>
+        </div>
+        <div class="skill-card" style="position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent2),#ff6b6b);"></div>
+          <div style="font-size:2.5rem;font-weight:800;color:rgba(123,94,167,0.15);font-family:'JetBrains Mono',monospace;line-height:1;margin-bottom:0.5rem;">02</div>
+          <div class="skill-card-title">Mise en place des alertes</div>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem;">Configuration de <strong style="color:var(--text);">Google Alerts</strong> sur les mots-clés. Abonnement RSS à ZDNet, Numerama, ITPro et newsletters de Microsoft Azure et NVIDIA.</p>
+          <div class="skill-tags"><span class="tag">Google Alerts</span><span class="tag">RSS Feedly</span></div>
+        </div>
+        <div class="skill-card" style="position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--accent));"></div>
+          <div style="font-size:2.5rem;font-weight:800;color:rgba(0,255,153,0.1);font-family:'JetBrains Mono',monospace;line-height:1;margin-bottom:0.5rem;">03</div>
+          <div class="skill-card-title">Collecte et tri</div>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem;">Lecture quotidienne des alertes, sélection des sources fiables (constructeurs, instituts de recherche) et élimination des doublons ou informations hors périmètre.</p>
+          <div class="skill-tags"><span class="tag">Notion</span><span class="tag">OneNote</span></div>
+        </div>
+        <div class="skill-card" style="position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ff6b6b,var(--accent2));"></div>
+          <div style="font-size:2.5rem;font-weight:800;color:rgba(255,107,107,0.1);font-family:'JetBrains Mono',monospace;line-height:1;margin-bottom:0.5rem;">04</div>
+          <div class="skill-card-title">Analyse et synthèse</div>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem;">Comparatif Edge vs datacenter centralisé, impact du routage BGP Anycast, QUIC vs UDP brut. Rédaction de fiches de synthèse structurées.</p>
+          <div class="skill-tags"><span class="tag">Analyse comparative</span><span class="tag">Fiche synthèse</span></div>
+        </div>
+        <div class="skill-card" style="position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--green));"></div>
+          <div style="font-size:2.5rem;font-weight:800;color:rgba(0,212,255,0.1);font-family:'JetBrains Mono',monospace;line-height:1;margin-bottom:0.5rem;">05</div>
+          <div class="skill-card-title">Diffusion</div>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.8rem;">Publication via ce portfolio BTS SIO. Présentation à l'oral de l'épreuve E5 et partage avec la promotion pour enrichir les projets pratiques SISR.</p>
+          <div class="skill-tags"><span class="tag">Portfolio</span><span class="tag">Oral BTS</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARTICLES -->
+    <div class="fade-in">
+      <h3 style="font-size:1.4rem;color:var(--white);margin-bottom:1.5rem;font-weight:700;">📰 Articles de référence</h3>
+      <div class="projects-grid">
+        <a href="https://www.zdnet.fr/actualites/cloud-gaming-la-5g-va-t-elle-changer-la-donne-399345.htm" target="_blank" style="text-decoration:none;color:inherit;">
+          <div class="project-card" style="height:100%;">
+            <div class="project-header">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--accent);background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);padding:0.25rem 0.6rem;border-radius:4px;">ZDNet.fr</span>
+              <span class="project-badge">5G</span>
+            </div>
+            <div class="project-title">Cloud Gaming : la 5G va-t-elle changer la donne ?</div>
+            <p class="project-desc"><strong>Résumé :</strong> Cet article analyse les capacités de la 5G (latence &lt;1ms, débit &gt;1Gb/s) face aux exigences du Cloud Gaming. Il démontre que la 5G doit être couplée à des architectures Edge pour garantir une expérience compétitive.</p>
+            <div class="skill-tags"><span class="tag">5G</span><span class="tag">Latence réseau</span></div>
+          </div>
+        </a>
+        <a href="https://www.nvidia.com/fr-fr/geforce-now/" target="_blank" style="text-decoration:none;color:inherit;">
+          <div class="project-card" style="height:100%;">
+            <div class="project-header">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--green);background:rgba(0,255,153,0.08);border:1px solid rgba(0,255,153,0.2);padding:0.25rem 0.6rem;border-radius:4px;">NVIDIA</span>
+              <span class="project-badge" style="color:var(--green);border-color:rgba(0,255,153,0.2);background:rgba(0,255,153,0.08);">GPU</span>
+            </div>
+            <div class="project-title">NVIDIA GeForce Now — Architecture du service</div>
+            <p class="project-desc"><strong>Résumé :</strong> Documentation NVIDIA sur GeForce Now : déploiement de serveurs RTX dans des PoP régionaux, encodage GPU temps réel en H.265, protocole NVFBC pour streamer le rendu à plus de 120 fps avec une latence minimale.</p>
+            <div class="skill-tags"><span class="tag">GPU Streaming</span><span class="tag">H.265</span></div>
+          </div>
+        </a>
+        <a href="https://learn.microsoft.com/fr-fr/gaming/azure/reference-architectures/" target="_blank" style="text-decoration:none;color:inherit;">
+          <div class="project-card" style="height:100%;">
+            <div class="project-header">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--accent2);background:rgba(123,94,167,0.12);border:1px solid rgba(123,94,167,0.3);padding:0.25rem 0.6rem;border-radius:4px;">Microsoft Docs</span>
+              <span class="project-badge" style="color:var(--accent2);border-color:rgba(123,94,167,0.3);background:rgba(123,94,167,0.1);">Azure</span>
+            </div>
+            <div class="project-title">Xbox Cloud Gaming — Architecture Azure xCloud</div>
+            <p class="project-desc"><strong>Résumé :</strong> Doc technique Microsoft sur xCloud : déploiement de lames Xbox Series X dans des datacenters Azure, utilisation d'Azure Front Door pour router vers le PoP le plus proche et maintenir une latence sous 20ms.</p>
+            <div class="skill-tags"><span class="tag">Azure</span><span class="tag">Edge Routing</span></div>
+          </div>
+        </a>
+        <a href="https://www.numerama.com/tech/cloud-gaming-edge-computing/" target="_blank" style="text-decoration:none;color:inherit;">
+          <div class="project-card" style="height:100%;">
+            <div class="project-header">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--accent);background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);padding:0.25rem 0.6rem;border-radius:4px;">Numerama</span>
+              <span class="project-badge">Edge</span>
+            </div>
+            <div class="project-title">Edge Computing : les serveurs proches révolutionnent le Cloud Gaming</div>
+            <p class="project-desc"><strong>Résumé :</strong> Explication concrète de l'Edge Computing : déploiement de mini-datacenters en périphérie (antennes 5G, PoP en ville), réduction du nombre de sauts réseau et impact direct sur la qualité d'expérience utilisateur.</p>
+            <div class="skill-tags"><span class="tag">Edge Computing</span><span class="tag">Infrastructure</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="contact-inner">
+      <div class="section-label" style="text-align:center">// 09 — Contact</div>
+      <h2 class="section-title" style="text-align:center">Prenons contact</h2>
+      <div class="section-divider" style="margin:0 auto 2rem"></div>
+      <p style="color:var(--text); line-height:1.7; font-size:1rem">
+        Étudiant en BTS SIO SISR et Assistant Administrateur Réseau à l'association Silence des Justes,
+        n'hésitez pas à me contacter pour échanger sur vos projets ou opportunités.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:farissamine22@gmail.com" class="contact-card">
+          <span class="icon">📧</span>
+          farissamine22@gmail.com
+        </a>
+        <a href="#" class="contact-card">
+          <span class="icon">💼</span>
+          LinkedIn
+        </a>
+        <a href="https://github.com/userr4700" target="_blank" class="contact-card">
+          <span class="icon">🐙</span>
+          GitHub
+        </a>
+        <a href="#" class="contact-card">
+          <span class="icon">📄</span>
+          Télécharger mon CV
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span class="accent">Amine Fariss</span> — Portfolio BTS SIO SISR</p>
+    <p>Fait avec <span class="accent">❤</span> pour mon oral de BTS</p>
+  </footer>
+
+  <script>
+    // Intersection Observer pour les animations fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+      });
+    });
+  </script>
+
+</body>
+
+</html>
